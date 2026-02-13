@@ -153,83 +153,83 @@ export default function Scramble({ onComplete }: ScrambleProps) {
   );
 
   return (
-      <div className='flex min-h-dvh w-full flex-col items-center justify-between gap-6 px-4 py-8'>
-        {/* Phrase bar (top) */}
-        <div className='w-full max-w-sm pt-2'>
-          <PhraseBar
-            foundWords={foundWords}
-            lockedTiles={lockedTiles}
-            revealTiles={valentineTiles}
-          />
-        </div>
-
-        {/* Letter grid (center) */}
-        <motion.div
-          layout
-          className='grid gap-2'
-          style={{
-            gridTemplateColumns: `repeat(${GRID_COLS}, 44px)`,
-          }}
-        >
-          <AnimatePresence>
-            {gridTiles.map((tile) => {
-              const idx = grid.indexOf(tile);
-              return (
-                <LetterTile
-                  key={tile.id}
-                  tile={tile}
-                  onTap={() => handleTileTap(idx)}
-                />
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
-
-        {/* Bottom area: hint + controls */}
-        <div className='flex w-full max-w-sm flex-col items-center gap-4 pb-4'>
-          {/* Hint text at 30s */}
-          <AnimatePresence>
-            {hintVisible && !revealTriggered && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.6 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 1.2 }}
-                className='text-center text-sm italic text-white/50'
-              >
-                Some words don&apos;t need solving...
-              </motion.p>
-            )}
-          </AnimatePresence>
-
-          {/* Timer + I Give Up */}
-          {!revealTriggered && (
-            <div className='flex items-center gap-4'>
-              <span className='text-xs tabular-nums text-white/30'>
-                {Math.max(0, REVEAL_DELAY_S - elapsed)}s
-              </span>
-              <button
-                onClick={fireReveal}
-                className='rounded-full border border-white/10 bg-white/5 px-5 py-2 text-xs text-white/40 transition-colors hover:bg-white/10 hover:text-white/60'
-              >
-                I Give Up
-              </button>
-            </div>
-          )}
-
-          {/* All words found message */}
-          <AnimatePresence>
-            {allWordsFound && !revealTriggered && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.5 }}
-                className='text-center text-xs text-white/40'
-              >
-                Almost there...
-              </motion.p>
-            )}
-          </AnimatePresence>
-        </div>
+    <div className='flex min-h-dvh w-full flex-col items-center justify-between gap-6 px-4 py-8'>
+      {/* Phrase bar (top) */}
+      <div className='w-full max-w-sm pt-2'>
+        <PhraseBar
+          foundWords={foundWords}
+          lockedTiles={lockedTiles}
+          revealTiles={valentineTiles}
+        />
       </div>
+
+      {/* Letter grid (center) */}
+      <motion.div
+        layout
+        className='grid gap-2'
+        style={{
+          gridTemplateColumns: `repeat(${GRID_COLS}, 44px)`,
+        }}
+      >
+        <AnimatePresence>
+          {gridTiles.map((tile) => {
+            const idx = grid.indexOf(tile);
+            return (
+              <LetterTile
+                key={tile.id}
+                tile={tile}
+                onTap={() => handleTileTap(idx)}
+              />
+            );
+          })}
+        </AnimatePresence>
+      </motion.div>
+
+      {/* Bottom area: hint + controls */}
+      <div className='flex w-full max-w-sm flex-col items-center gap-4 pb-4'>
+        {/* Hint text at 30s */}
+        <AnimatePresence>
+          {hintVisible && !revealTriggered && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.6 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2 }}
+              className='text-center text-sm italic text-white/50'
+            >
+              Some words don&apos;t need solving...
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        {/* Timer + I Give Up */}
+        {!revealTriggered && (
+          <div className='flex items-center gap-4'>
+            <span className='text-xs tabular-nums text-white/30'>
+              {Math.max(0, REVEAL_DELAY_S - elapsed)}s
+            </span>
+            <button
+              onClick={fireReveal}
+              className='rounded-full border border-white/10 bg-white/5 px-5 py-2 text-xs text-white/40 transition-colors hover:bg-white/10 hover:text-white/60'
+            >
+              I Give Up
+            </button>
+          </div>
+        )}
+
+        {/* All words found message */}
+        <AnimatePresence>
+          {allWordsFound && !revealTriggered && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.5 }}
+              className='text-center text-xs text-white/40'
+            >
+              Almost there...
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
   );
 }

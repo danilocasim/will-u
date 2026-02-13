@@ -162,9 +162,13 @@ export default function AnswerPuzzle({ onComplete }: AnswerPuzzleProps) {
             transition={{ duration: 0.5 }}
             className='text-center text-sm italic text-white/40'
           >
-            {wrongAnswer === 'NOY' || wrongAnswer === 'NOE' || wrongAnswer === 'NOS' || wrongAnswer === 'ENO' || wrongAnswer === 'ONE'
+            {wrongAnswer === 'NOY' ||
+            wrongAnswer === 'NOE' ||
+            wrongAnswer === 'NOS' ||
+            wrongAnswer === 'ENO' ||
+            wrongAnswer === 'ONE'
               ? "That's not a valid answer... try again 😉"
-              : "Hmm, try again..."}
+              : 'Hmm, try again...'}
           </motion.p>
         )}
       </AnimatePresence>
