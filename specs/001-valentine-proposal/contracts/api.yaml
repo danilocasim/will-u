@@ -1,0 +1,92 @@
+openapi: 3.1.0
+info:
+  title: Valentine Proposal API
+  description: Single endpoint for recording acceptance and triggering email
+  version: 1.0.0
+
+paths:
+  /api/accept:
+    post:
+      operationId: acceptProposal
+      summary: Record acceptance and send Valentine's email
+      description: |
+        Called when the recipient taps "YES ❤️". Sends the acceptance email
+        via Resend with an idempotency key to prevent duplicates.
+        The celebration screen displays optimistically — this call does not
+        block the UI.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcceptanceRequest'
+            example:
+              accepted: true
+              timestamp: '2026-02-14T19:30:00.000Z'
+              idempotencyKey: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'
+      responses:
+        '200':
+          description: Email sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcceptanceResponse'
+              example:
+                success: true
+                emailId: 're_abc123'
+        '400':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Invalid idempotency key format'
+        '500':
+          description: Email send failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 'Failed to send email'
+
+components:
+  schemas:
+    AcceptanceRequest:
+      type: object
+      required:
+        - accepted
+        - timestamp
+        - idempotencyKey
+      properties:
+        accepted:
+          type: boolean
+          description: Always true (only sent on YES tap)
+          const: true
+        timestamp:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp of acceptance
+        idempotencyKey:
+          type: string
+          format: uuid
+          description: Client-generated UUID v4 for deduplication
+
+    AcceptanceResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: Whether the email was sent or already sent (idempotent)
+        emailId:
+          type: string
+          description: Resend email ID (null if already sent via idempotency)
+          nullable: true
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Human-readable error message
