@@ -78,13 +78,13 @@ export default function AnswerPuzzle({ onComplete }: AnswerPuzzleProps) {
   );
 
   return (
-    <div className='flex min-h-dvh w-full flex-col items-center justify-center gap-10 px-6'>
+    <div className='flex min-h-dvh w-full flex-col items-center justify-center gap-12 px-6'>
       {/* Prompt */}
       <motion.p
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 0.7, y: 0 }}
         transition={{ duration: 0.8 }}
-        className='text-center text-sm text-white/50'
+        className='text-center text-base text-white/50'
       >
         What do you say?
       </motion.p>
@@ -93,12 +93,12 @@ export default function AnswerPuzzle({ onComplete }: AnswerPuzzleProps) {
       <motion.div
         animate={shaking ? { x: [0, -8, 8, -6, 6, -3, 3, 0] } : {}}
         transition={{ duration: 0.4 }}
-        className='flex gap-2'
+        className='flex gap-2 sm:gap-3'
       >
         {slots.map((letter, i) => (
           <div
             key={i}
-            className={`flex h-14 w-14 items-center justify-center rounded-lg border-2 text-xl font-bold transition-colors ${
+            className={`flex h-14 w-14 items-center justify-center rounded-xl border-2 text-xl font-bold transition-colors sm:h-16 sm:w-16 sm:text-2xl ${
               letter
                 ? 'border-pink-400/60 bg-pink-500/20 text-white'
                 : 'border-white/15 bg-white/5 text-white/10'
@@ -131,7 +131,7 @@ export default function AnswerPuzzle({ onComplete }: AnswerPuzzleProps) {
       </motion.div>
 
       {/* Letter tiles — they stay visible, just highlighted when selected */}
-      <div className='flex gap-3'>
+      <div className='flex gap-3 sm:gap-4'>
         {ANSWER_LETTERS.map((letter, idx) => {
           const isSelected = selectedMap.has(idx);
           return (
@@ -140,7 +140,7 @@ export default function AnswerPuzzle({ onComplete }: AnswerPuzzleProps) {
               onClick={() => handleLetterTap(idx)}
               whileTap={{ scale: 0.9 }}
               whileHover={{ scale: 1.05 }}
-              className={`flex h-12 w-12 items-center justify-center rounded-lg border text-lg font-semibold transition-all ${
+              className={`flex h-12 w-12 items-center justify-center rounded-xl border text-lg font-semibold transition-all sm:h-14 sm:w-14 sm:text-xl ${
                 isSelected
                   ? 'border-pink-400/60 bg-pink-500/30 text-white/40 ring-2 ring-pink-400/40'
                   : 'border-white/20 bg-white/10 text-white hover:bg-white/20'

@@ -7,7 +7,7 @@ const LINES = [
   'Some words are easy to say.',
   'Some words are harder.',
   "I've been trying to find the right words...",
-  'Can you help me?',
+  'Can you help me baby?',
 ] as const;
 
 interface LandingProps {
@@ -53,7 +53,7 @@ export default function Landing({ onComplete, onFirstTap }: LandingProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className='max-w-xs text-center text-lg leading-relaxed text-white/90 sm:text-xl'
+          className='max-w-sm text-center text-xl leading-relaxed text-white/90 sm:text-2xl'
         >
           {LINES[lineIndex]}
         </motion.p>
@@ -69,7 +69,7 @@ export default function Landing({ onComplete, onFirstTap }: LandingProps) {
               e.stopPropagation();
               onComplete();
             }}
-            className='mt-10 rounded-full border border-white/20 bg-white/5 px-8 py-3 text-sm tracking-widest text-white/80 uppercase backdrop-blur-sm transition-colors hover:bg-white/10 active:bg-white/15'
+            className='mt-12 rounded-full border border-white/20 bg-white/5 px-10 py-4 text-base tracking-widest text-white/80 uppercase backdrop-blur-sm transition-colors hover:bg-white/10 active:bg-white/15 min-h-[48px]'
           >
             Start
           </motion.button>
@@ -81,7 +81,7 @@ export default function Landing({ onComplete, onFirstTap }: LandingProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.3 }}
           transition={{ delay: 1.5, duration: 1 }}
-          className='mt-12 text-xs text-white/30'
+          className='mt-16 text-xs text-white/30'
         >
           tap to continue
         </motion.p>

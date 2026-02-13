@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { v4 as uuidv4 } from 'uuid';
 import PetalAnimation from '@/components/ui/PetalAnimation';
+import TulipAnimation from '@/components/ui/TulipAnimation';
 
 const STORAGE_KEY = 'valentine-accepted';
 
@@ -14,9 +15,9 @@ interface AcceptanceRecord {
 }
 
 const CELEBRATION_LINES = [
-  'Thank you for choosing me.',
-  'Now let me choose you.',
-  'Check your email ❤️',
+  'Thank you for choosing me baby.',
+  'I love you so much.',
+  'Please check your email baby ❤️',
 ] as const;
 
 export default function Celebration() {
@@ -57,20 +58,34 @@ export default function Celebration() {
       {/* Petals background */}
       <PetalAnimation />
 
-      {/* Sequential text */}
+      {/* Sequential text + bouquet */}
       <div className='relative z-10 flex flex-col items-center gap-6'>
-        {CELEBRATION_LINES.map((line, i) => (
+        {/* First line */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1, duration: 1, ease: 'easeOut' }}
+          className='text-center text-xl leading-relaxed text-white/90 sm:text-2xl'
+        >
+          {CELEBRATION_LINES[0]}
+        </motion.p>
+
+        {/* Bouquet in the centre */}
+        <TulipAnimation />
+
+        {/* Remaining lines */}
+        {CELEBRATION_LINES.slice(1).map((line, i) => (
           <motion.p
             key={line}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              delay: 1 + i * 1.8,
+              delay: 2.8 + i * 1.8,
               duration: 1,
               ease: 'easeOut',
             }}
-            className={`text-center text-lg leading-relaxed sm:text-xl ${
-              i === CELEBRATION_LINES.length - 1
+            className={`text-center text-xl leading-relaxed sm:text-2xl ${
+              i === CELEBRATION_LINES.length - 2
                 ? 'font-semibold text-pink-300'
                 : 'text-white/90'
             }`}

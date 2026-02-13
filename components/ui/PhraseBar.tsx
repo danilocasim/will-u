@@ -4,6 +4,10 @@ import { motion } from 'motion/react';
 import { TARGET_WORDS } from '@/lib/config';
 import type { LetterTile as LetterTileType } from '@/lib/game-logic';
 
+// Responsive tile size: scales to fit "WILL YOU BE MY" (11 chars) within viewport.
+// Budget: 100vw − 24px (parent padding) − 32px (gaps) − 2px (safety margin)
+const TILE = 'clamp(22px, calc((100vw - 58px) / 11), 36px)';
+
 /** Sort tiles so their letters match the word's letter order. */
 function sortTilesAsWord(
   tiles: LetterTileType[],
@@ -34,9 +38,9 @@ export default function PhraseBar({
   revealTiles,
 }: PhraseBarProps) {
   return (
-    <div className='flex flex-col items-center gap-2'>
+    <div className='flex flex-col items-center gap-3'>
       {/* Row 1: WILL YOU BE MY */}
-      <div className='flex items-center justify-center gap-x-2'>
+      <div className='flex items-center justify-center gap-x-1.5'>
         {TARGET_WORDS.map((word) => {
           const isFound = foundWords.includes(word);
           const wordTiles = isFound
@@ -54,8 +58,8 @@ export default function PhraseBar({
                       key={tile.id}
                       initial={{ y: 30, opacity: 0, scale: 0.6 }}
                       animate={{ y: 0, opacity: 1, scale: 1 }}
-                      style={{ borderRadius: 6, width: 32, height: 32 }}
-                      className='inline-flex items-center justify-center rounded-md bg-white/20 text-xs font-bold text-white'
+                      style={{ borderRadius: 6, width: TILE, height: TILE }}
+                      className='inline-flex items-center justify-center rounded-md bg-white/20 text-sm font-bold text-white'
                       transition={{
                         type: 'spring',
                         stiffness: 300,
@@ -69,8 +73,8 @@ export default function PhraseBar({
                 : [...word].map((_, i) => (
                     <span
                       key={`${word}-placeholder-${i}`}
-                      className='inline-flex items-center justify-center rounded-md border border-dashed border-white/15 text-xs text-white/15'
-                      style={{ width: 32, height: 32 }}
+                      className='inline-flex items-center justify-center rounded-md border border-dashed border-white/20 text-sm text-white/20'
+                      style={{ width: TILE, height: TILE }}
                     >
                       _
                     </span>
@@ -88,8 +92,8 @@ export default function PhraseBar({
                 key={tile.id}
                 initial={{ y: 30, opacity: 0, scale: 0.6 }}
                 animate={{ y: 0, opacity: 1, scale: 1 }}
-                style={{ borderRadius: 6, width: 32, height: 32 }}
-                className='inline-flex items-center justify-center rounded-md bg-pink-500/40 text-xs font-bold text-white'
+                style={{ borderRadius: 6, width: TILE, height: TILE }}
+                className='inline-flex items-center justify-center rounded-md bg-pink-500/40 text-sm font-bold text-white'
                 transition={{
                   type: 'spring',
                   stiffness: 300,
@@ -103,13 +107,13 @@ export default function PhraseBar({
           : [...'VALENTINE'].map((_, i) => (
               <span
                 key={`reveal-placeholder-${i}`}
-                className='inline-flex items-center justify-center rounded-md border border-dashed border-white/10 text-xs text-white/10'
-                style={{ width: 32, height: 32 }}
+                className='inline-flex items-center justify-center rounded-md border border-dashed border-white/20 text-sm text-white/20'
+                style={{ width: TILE, height: TILE }}
               >
                 _
               </span>
             ))}
-        <span className='ml-1 text-lg font-bold text-white/50'>?</span>
+        <span className='ml-2 text-xl font-bold text-white/50'>?</span>
       </div>
     </div>
   );

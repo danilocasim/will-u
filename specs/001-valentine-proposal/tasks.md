@@ -106,9 +106,9 @@
 
 ### Implementation for User Story 4
 
-- [ ] T021 [P] [US4] Create AudioController component in components/AudioController.tsx managing HTML5 audio element: startPlayback() triggered on first user tap, volume swell via requestAnimationFrame for reveal moment, playbackRate shift (1.0 → 1.03) for celebration warmth, try/catch graceful degradation if browser blocks audio, expose ref for parent control
-- [ ] T022 [P] [US4] Create MuteToggle component in components/ui/MuteToggle.tsx as a small unobtrusive icon button (speaker/muted icon) fixed in corner, toggling audio.muted property, styled with Tailwind (low opacity, subtle hover)
-- [ ] T023 [US4] Integrate audio playback across phases in app/page.tsx: render AudioController and MuteToggle, trigger startPlayback() on first Landing tap via callback, trigger volume swell on phase transition to 'reveal', trigger playbackRate shift on transition to 'celebration', pass muted state between MuteToggle and AudioController
+- [x] T021 [P] [US4] Create AudioController component in components/AudioController.tsx managing HTML5 audio element: startPlayback() triggered on first user tap, volume swell via requestAnimationFrame for reveal moment, playbackRate shift (1.0 → 1.03) for celebration warmth, try/catch graceful degradation if browser blocks audio, expose ref for parent control
+- [x] T022 [P] [US4] Create MuteToggle component in components/ui/MuteToggle.tsx as a small unobtrusive icon button (speaker/muted icon) fixed in corner, toggling audio.muted property, styled with Tailwind (low opacity, subtle hover)
+- [x] T023 [US4] Integrate audio playback across phases in app/page.tsx: render AudioController and MuteToggle, trigger startPlayback() on first Landing tap via callback, trigger volume swell on phase transition to 'reveal', trigger playbackRate shift on transition to 'celebration', pass muted state between MuteToggle and AudioController
 
 **Checkpoint**: Full experience now has emotional music layer enhancing every phase
 
@@ -118,9 +118,9 @@
 
 **Purpose**: Final refinements affecting multiple user stories
 
-- [ ] T024 [P] Create .env.example at project root with all required environment variables (RESEND_API_KEY, RECIPIENT_EMAIL, RECIPIENT_NAME, SENDER_EMAIL, SENDER_NAME, DATE_LOCATION, DATE_TIME, DRESS_CODE) and inline comments
-- [ ] T025 [P] Add mobile-first responsive refinements across all phase components: verify touch targets ≥44px, font scaling for 320px–428px viewports, safe area insets for notched devices, prevent zoom on input focus
-- [ ] T026 Run quickstart.md end-to-end validation: npm run dev starts without errors, all phases render and transition correctly, email sends successfully with .ics attachment, music plays and mute works, experience is smooth on mobile viewport
+- [x] T024 [P] Create .env.example at project root with all required environment variables (RESEND_API_KEY, RECIPIENT_EMAIL, RECIPIENT_NAME, SENDER_EMAIL, SENDER_NAME, DATE_LOCATION, DATE_TIME, DRESS_CODE) and inline comments
+- [x] T025 [P] Add mobile-first responsive refinements across all phase components: verify touch targets ≥44px, font scaling for 320px–428px viewports, safe area insets for notched devices, prevent zoom on input focus
+- [x] T026 Run quickstart.md end-to-end validation: npm run dev starts without errors, all phases render and transition correctly, email sends successfully with .ics attachment, music plays and mute works, experience is smooth on mobile viewport
 
 ---
 

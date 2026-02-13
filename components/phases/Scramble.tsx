@@ -153,9 +153,9 @@ export default function Scramble({ onComplete }: ScrambleProps) {
   );
 
   return (
-    <div className='flex min-h-dvh w-full flex-col items-center justify-between gap-6 px-4 py-8'>
+    <div className='flex min-h-dvh w-full flex-col items-center justify-between gap-8 px-3 py-10'>
       {/* Phrase bar (top) */}
-      <div className='w-full max-w-sm pt-2'>
+      <div className='w-full pt-4'>
         <PhraseBar
           foundWords={foundWords}
           lockedTiles={lockedTiles}
@@ -166,7 +166,7 @@ export default function Scramble({ onComplete }: ScrambleProps) {
       {/* Letter grid (center) */}
       <motion.div
         layout
-        className='grid gap-2'
+        className='grid gap-2.5'
         style={{
           gridTemplateColumns: `repeat(${GRID_COLS}, 44px)`,
         }}
@@ -186,7 +186,7 @@ export default function Scramble({ onComplete }: ScrambleProps) {
       </motion.div>
 
       {/* Bottom area: hint + controls */}
-      <div className='flex w-full max-w-sm flex-col items-center gap-4 pb-4'>
+      <div className='flex w-full max-w-sm flex-col items-center gap-5 pb-6'>
         {/* Hint text at 30s */}
         <AnimatePresence>
           {hintVisible && !revealTriggered && (
@@ -210,7 +210,7 @@ export default function Scramble({ onComplete }: ScrambleProps) {
             </span>
             <button
               onClick={fireReveal}
-              className='rounded-full border border-white/10 bg-white/5 px-5 py-2 text-xs text-white/40 transition-colors hover:bg-white/10 hover:text-white/60'
+              className='rounded-full border border-white/10 bg-white/5 px-5 py-3 text-xs text-white/40 transition-colors hover:bg-white/10 hover:text-white/60 min-h-[44px]'
             >
               I Give Up
             </button>

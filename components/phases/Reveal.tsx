@@ -27,7 +27,7 @@ export default function Reveal({ onComplete }: RevealProps) {
           duration: 1.2,
           ease: [0.16, 1, 0.3, 1],
         }}
-        className='text-center text-3xl font-bold tracking-wide text-white sm:text-4xl md:text-5xl'
+        className='text-center text-4xl font-bold tracking-wide text-white sm:text-5xl md:text-6xl'
       >
         {FULL_PHRASE.split('').map((ch, i) => (
           <motion.span
@@ -63,7 +63,7 @@ export default function Reveal({ onComplete }: RevealProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.3 }}
         transition={{ delay: 3, duration: 1 }}
-        className='mt-12 text-xs text-white/30'
+        className='mt-16 text-xs text-white/30'
       >
         tap to continue
       </motion.p>

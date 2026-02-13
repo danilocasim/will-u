@@ -42,7 +42,7 @@ export async function POST(request: Request) {
 
     if (!result.success) {
       return NextResponse.json(
-        { error: 'Failed to send email' },
+        { error: 'Failed to send email', detail: result.errorDetail ?? null },
         { status: 500 },
       );
     }
